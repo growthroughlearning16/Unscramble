@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unscramble Challenge</title>
-<meta name="claude:search" content="Unscramble Challenge, an unscramble word quiz on the ICICI Group Code of Business Conduct and Ethics. Each card shows the answer's letters scrambled in tiles, the question as a hint, and an answer field; players have unlimited attempts, one more letter revealed after each miss and an explanation after every answer, then submit their score to a Google Form. Styled like an awareness poster card: cream frame, heavy maroon and orange headline, maroon-bordered tiles and a full-width check button.">
+<meta name="claude:search" content="Unscramble Challenge, an unscramble word quiz on India's new Labour Codes. Each card shows the answer's letters scrambled in tiles, the question as a hint, and an answer field; players have unlimited attempts, one more letter revealed after each miss and an explanation after every answer, then submit their score to a Google Form. Styled like an awareness poster card: cream frame, heavy maroon and orange headline, maroon-bordered tiles and a full-width check button.">
 <meta property="og:title" content="Ready to unscramble? Unscramble Challenge">
-<meta property="og:description" content="Code of Conduct Awareness: 4 quick questions, up to 12 points. Tap to play.">
+<meta property="og:description" content="New Labour Codes Awareness: 4 quick questions, up to 12 points. Tap to play.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://growthroughlearning16.github.io/Unscramble/share.png">
 <meta property="og:image:width" content="1200">
@@ -46,7 +46,7 @@ button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid va
 <div class="wrap"><div class="card">
   <div class="top">
     <div class="chips"><span class="chip" id="sQ">1 / 4</span><span class="chip o" id="sScore">0 pts</span></div>
-    <div class="eyebrow track">Code of Conduct<br>Awareness</div>
+    <div class="eyebrow track">New Labour Codes<br>Awareness</div>
   </div>
   <div class="head">
     <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="32" fill="#fff" stroke="#ae282e" stroke-width="7"/><path d="M42 14a28 28 0 0 1 28 28H42z" fill="#f58220"/><path d="M42 42h28a28 28 0 0 1-28 28z" fill="#ae282e"/><path d="M42 42v28a28 28 0 0 1-28-28z" fill="#fde3d0"/><path d="M42 14v28H14a28 28 0 0 1 28-28z" fill="#ae282e"/><circle cx="42" cy="42" r="6" fill="#fff"/><path d="M66 66l20 20" stroke="#ae282e" stroke-width="10" stroke-linecap="round"/></svg>
@@ -110,7 +110,7 @@ label{display:block;margin-top:26px;color:var(--mut);font-size:17px}
 </style>
 <div class="ov show" id="start"><div class="box">
   <h3>Unscramble<span>Challenge</span></h3>
-  <p class="sub track">ICICI Bank – Group Code of Business Conduct and Ethics</p>
+  <p class="sub track">New Labour Codes</p>
   <p>4 questions, up to 12 points.</p>
   <input id="pName" placeholder="Your name" maxlength="40">
   <button id="bStart">Start</button>
@@ -120,19 +120,16 @@ label{display:block;margin-top:26px;color:var(--mut);font-size:17px}
   <div class="big" id="eScore">0</div>
   <p id="eLine"></p>
   <div class="rev" id="eRev"></div>
-  <input id="eName" placeholder="Your name" maxlength="40" aria-label="Your name for the leaderboard">
-  <a class="btn" id="bSend" target="_blank" rel="noopener">Submit my score</a>
-  <p class="small">Opens a Google Form with your score filled in. Just press Submit there.</p>
+  <p class="small">Your score has been recorded. Thanks for playing!</p>
 </div></div>
 
 <script>
 {
 const ALL=[
-{a:"INSIDER TRADING",t:"Investments",q:"Using unpublished price-sensitive information to make personal investment decisions is a violation of what?",w:"Unpublished price-sensitive information, such as results, dividends or mergers, must never be used to trade or passed on to family or friends."},
-{a:"WHISTLEBLOWING",t:"Speaking up",q:"An employee becomes aware of a serious violation of the Bank's Code of Conduct by a colleague. Rather than ignoring it, the employee raises the concern through the appropriate internal channel. What is this act called?",w:"Raising concerns through the Whistle Blower channel is protected. Reports can be anonymous, and retaliation against anyone reporting in good faith is prohibited."},
-{a:"TIPPING OFF",t:"Anti money laundering",q:"An employee identifies a suspicious transaction but informs the customer that their activity may be reported for investigation. What is this prohibited action called?",w:"Never alert a customer that their activity is being reported or investigated. Escalate the concern quietly to Compliance and don't investigate on your own."},
-{a:"PROPRIETARY INFORMATION",t:"Confidentiality",q:"An employee shares the Bank's unpublished business plans, research and new product strategies with an unauthorised external party. What category of information has been disclosed?",w:"The Bank's plans, research and product strategies are proprietary. Share them only on a need-to-know basis, never with outsiders, and keep protecting them even after you leave."},
-{a:"RETALIATORY ACTION",t:"Speaking up",q:"An employee raises a genuine concern about misconduct through the Whistle Blower Policy. Their manager subsequently threatens them because of the report. What is this prohibited response called?",w:"Retaliating against anyone who reports in good faith is prohibited. If it happens, it can itself be reported through the Whistle Blower channel."}
+{a:"FLOOR WAGE",t:"Code on Wages",q:"The Centre sets a minimum benchmark below which state governments cannot fix minimum wages. What is it called?",w:"The Central Government notifies a national floor wage. States must set their minimum wages at or above it, so pay has the same baseline across the country."},
+{a:"GRATUITY",t:"Social Security",q:"A fixed-term employee completes one year of continuous service. What statutory benefit may they now become eligible for?",w:"Fixed-term employees can now get gratuity after one year of service, instead of the five years that apply to permanent employees."},
+{a:"STANDING ORDERS",t:"Industrial Relations",q:"An establishment must formally document its employment conditions, including classification of workers, attendance and termination. What are these documents called?",w:"Standing orders set out the conditions of employment so everyone knows the rules. Under the new code they are required in establishments with 300 or more workers."},
+{a:"CONCILIATION OFFICER",t:"Industrial Relations",q:"A workplace dispute requires intervention by an appointed authority to mediate and help the parties reach a settlement. Who performs this role?",w:"A conciliation officer is appointed by the government to mediate disputes and help both sides reach a settlement before matters go further."}
 ];
 const PER=4,$=id=>document.getElementById(id);
 let Q=[],i=0,tries=0,shown=new Set(),att=[],score=0,res=[],t0=0,done=false,words=[];
@@ -183,12 +180,13 @@ $("ans").addEventListener("input",()=>{if(!done)$("ans").classList.remove("bad")
 $("bNext").onclick=()=>{if(i<Q.length-1){i++;load();scrollTo({top:0,behavior:"smooth"})}else finish()};
 
 function start(){Q=[...ALL].sort(()=>Math.random()-.5).slice(0,PER);t0=Date.now();i=0;score=0;res=[];att=[];$("start").classList.remove("show");
-  try{localStorage.setItem("cwName",$("pName").value.trim())}catch(e){}load()}
+  try{localStorage.setItem("cwName",$("pName").value.trim())}catch(e){}record("STARTED","-","-");load()}
 $("bStart").onclick=start;$("pName").addEventListener("keydown",e=>{if(e.key=="Enter")start()});
 try{$("pName").value=localStorage.getItem("cwName")||""}catch(e){}
 
-const FORM="https://docs.google.com/forms/d/e/1FAIpQLSfW2xoB6KUJZEzjl1E_BDsP1RTS_bJZGk84GEx6sWhs6TM2lg/viewform?usp=pp_url";
-let link=()=>FORM;
+const POST="https://docs.google.com/forms/d/e/1FAIpQLSfW2xoB6KUJZEzjl1E_BDsP1RTS_bJZGk84GEx6sWhs6TM2lg/formResponse";
+function record(score,correct,time){try{const d=new URLSearchParams({"entry.161557402":$("pName").value.trim()||"Anonymous","entry.1045246176":score,"entry.1870273556":correct,"entry.2125217052":time});
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(POST,d)))fetch(POST,{method:"POST",mode:"no-cors",body:d}).catch(()=>{})}catch(e){}}
 function finish(){
   const s=secs(),right=res.filter(x=>x>0).length,first=res.filter(x=>x==3).length,name=$("pName").value.trim();
   const [a,b]=score>=11?["Compliance","champion!"]:score>=7?["Well","played!"]:["Good","start!"];
@@ -197,10 +195,9 @@ function finish(){
   const total=att.reduce((x,y)=>x+y,0);
   $("eLine").textContent=`${right} of ${PER} solved · ${first} on the first try · ${fmt(s)}`;
   const rv=$("eRev");rv.innerHTML="";Q.forEach((o,j)=>{const p=document.createElement("p"),bb=document.createElement("b");bb.textContent=o.a+": ";p.append(bb,`${att[j]} attempt${att[j]>1?"s":""}`);rv.append(p)});
-  link=n=>`${FORM}&entry.161557402=${encodeURIComponent(n||"Anonymous")}&entry.1045246176=${score}%2F${PER*3}&entry.1870273556=${right}%2F${PER}&entry.2125217052=${encodeURIComponent(fmt(s))}`;
-  $("eName").value=name;$("bSend").href=link(name);$("end").classList.add("show");fitAll();
+  record(`${score}/${PER*3}`,`${right}/${PER}`,fmt(s));
+  $("end").classList.add("show");fitAll();
 }
-$("eName").addEventListener("input",e=>{const n=e.target.value.trim();$("bSend").href=link(n);$("pName").value=e.target.value;try{localStorage.setItem("cwName",n)}catch(x){}});
 }
 </script>
 </body>
